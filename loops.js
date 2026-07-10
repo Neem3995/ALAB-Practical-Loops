@@ -64,3 +64,59 @@ while (true) {
   // Only if currentNumber was not prime
   currentNumber++;
 }
+
+//=============================
+//     Practical Loops
+//         Part 3 
+//=============================
+
+console.log("Part 3 - Feeling Loopy");
+
+const csvString =
+  "ID,Name,Occupation,Age\n42,Bruce,Knight,41\n57,Bob,Fry Cook,19\n63,Blaine,Quiz Master,58\n98,Bill,Doctor's Assistant,26";
+
+let cell1 = "";
+let cell2 = "";
+let cell3 = "";
+let cell4 = "";
+
+let currentCell = 1;
+
+for (const char of csvString) {
+  // When we find a comma
+  // move to the next cell
+  if (char === ",") {
+    currentCell++;
+    continue;
+  }
+
+  // When a new line is found, print the row and reset the cells
+  // Implementing the \n command for the first time, very exciting 
+  if (char === "\n") {
+    console.log(cell1, cell2, cell3, cell4);
+
+    cell1 = "";
+    cell2 = "";
+    cell3 = "";
+    cell4 = "";
+
+    currentCell = 1;
+    continue;
+  }
+
+  // Store each character in the correct cell
+  // I believe i did this right
+  if (currentCell === 1) {
+    cell1 += char;
+  } else if (currentCell === 2) {
+    cell2 += char;
+  } else if (currentCell === 3) {
+    cell3 += char;
+  } else if (currentCell === 4) {
+    cell4 += char;
+  }
+}
+
+// Print the last row
+// Now that everything is typed out
+console.log(cell1, cell2, cell3, cell4);
